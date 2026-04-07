@@ -1,0 +1,7 @@
+kind: experiment
+
+experiment:
+  name: ipca_best_k5
+  auto_run_stage1: true
+  stage1_config: ./ipca_best_k5_stage1.yaml
+  stage2_config: ./ipca_best_k5_stage2.yaml

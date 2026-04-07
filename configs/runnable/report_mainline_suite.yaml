@@ -1,0 +1,59 @@
+kind: suite
+
+suite:
+  name: report_mainline_suite
+  continue_on_error: false
+  auto_delete_stage1_native: true
+  stage1_templates:
+    ipca: ../base/stage1_ipca_base.yaml
+    ca: ../base/stage1_ca_base.yaml
+  stage2_template: ../base/stage2_cnn_transformer_base.yaml
+  experiments:
+    - family: ipca
+      k: 3
+    - family: ipca
+      k: 5
+    - family: ipca
+      k: 8
+    - family: ipca
+      k: 10
+    - family: ipca
+      k: 15
+    - family: ipca
+      k: 20
+    - family: ca1
+      k: 3
+    - family: ca1
+      k: 5
+    - family: ca1
+      k: 8
+    - family: ca1
+      k: 10
+    - family: ca1
+      k: 15
+    - family: ca1
+      k: 20
+    - family: ca2
+      k: 3
+    - family: ca2
+      k: 5
+    - family: ca2
+      k: 8
+    - family: ca2
+      k: 10
+    - family: ca2
+      k: 15
+    - family: ca2
+      k: 20
+    - family: ca3
+      k: 3
+    - family: ca3
+      k: 5
+    - family: ca3
+      k: 8
+    - family: ca3
+      k: 10
+    - family: ca3
+      k: 15
+    - family: ca3
+      k: 20

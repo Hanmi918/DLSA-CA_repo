@@ -1,0 +1,32 @@
+inherits:
+  - ./stage1_data.yaml
+
+kind: stage1
+
+stage1:
+  model:
+    family: ipca
+    backend: native
+    run_name: ipca_base
+    output_root: ./runs/stage1
+    num_factors: 5
+    cap_proportion: 0.07
+    initial_months: 444
+    size_window: 120
+    reestimation_freq: 12
+    num_characteristics: 46
+    monthly_data_returns_idx: 0
+    monthly_data_market_cap_idx: 19
+    debug: false
+    emit_comp_mtx: true
+    options:
+      max_iters: 1500
+      tol: 0.001
+      log_freq: 8
+    feature_analysis: {}
+    feature_subset: {}
+    chunking:
+      enabled: true
+      stride: 125
+      target_chunk_mb: 512
+      min_chunk_days: 5

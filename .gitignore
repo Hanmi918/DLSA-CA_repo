@@ -1,0 +1,34 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Runtime outputs
+runs/
+artifacts/
+
+# Local data files
+data/*
+!data/.gitkeep
+
+# Large generated arrays and checkpoints
+*.npy
+*.npz
+*.tar
+*.pt
+*.pth
+
+# Sensitivity / generated helper outputs
+results/stage1_sensitivity/
+
+# Logs
+*.log

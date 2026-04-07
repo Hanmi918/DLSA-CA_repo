@@ -1,0 +1,14 @@
+kind: stage1
+
+stage1:
+  dataset:
+    data_root: ./data
+    monthly_characteristics_csv_path: ./data/characteristics-replication.csv
+    daily_returns_csv_path: ./data/daily-returns-replication.csv
+    risk_free_rate_csv_path: ./data/F-F_Research_Data_Factors_daily.CSV
+    monthly_data_filename: MonthlyData-repo-1963.npz
+    daily_returns_filename: DailyReturns-RFadjusted-repo-1963.npz
+    permnos_filename: permnos-repo-1963.npy
+    begin_year: 1963
+    end_year: 2016
+    preprocess_data: true

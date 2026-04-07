@@ -1,0 +1,66 @@
+kind: stage2
+
+stage2:
+  runtime:
+    run_name: ipca_w120_k5_cnn_transformer
+    output_root: ./runs/stage2
+    debug: false
+    device: cuda
+    gpu_device_ids:
+    backend: native
+    results_tag: i120k5
+
+  artifact:
+    artifact_path: ./artifacts/stage1/placeholder/artifact
+
+  policy:
+    name: cnn_transformer
+    params:
+      lookback: 30
+      dropout: 0.25
+      filter_numbers: [1, 8]
+      filter_size: 2
+      attention_heads: 4
+      hidden_units_factor: 2
+      normalization_conv: true
+      use_transformer: true
+      use_convolution: true
+
+  preprocessor:
+    name: cumsum
+    params: {}
+
+  training:
+    num_epochs: 100
+    optimizer_name: Adam
+    optimizer_opts:
+      lr: 0.001
+    batch_size: 64
+    stride: 125
+    rolling_retrain: true
+    length_training: 1000
+    early_stopping: false
+    validation_freq: 10
+    save_plots: false
+    gpu_data: false
+
+  evaluation:
+    start_date: "2004-01-02"
+    end_date: "2016-12-30"
+    use_comp_mtx: true
+    holding_days: 1
+    initial_t: 0
+    disable_prefilter: true
+    filter_assets_in_comp_mtx: false
+    weight_policy:
+      name: normal
+      type: residuals
+    constraint:
+      name: none
+    cost_model:
+      name: zero
+      trans_cost: 0.0
+      hold_cost: 0.0
+      apply_during_training: false
+    objective:
+      name: sharpe

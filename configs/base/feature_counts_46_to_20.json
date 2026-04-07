@@ -1,0 +1,4 @@
+{
+  "description": "Default nested feature-count levels for stage-1 sensitivity experiments.",
+  "counts": [46, 44, 42, 40, 38, 36, 34, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20]
+}

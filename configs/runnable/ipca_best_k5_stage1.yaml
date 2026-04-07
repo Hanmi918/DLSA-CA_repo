@@ -1,0 +1,41 @@
+kind: stage1
+
+stage1:
+  dataset:
+    data_root: ./data
+    monthly_characteristics_csv_path: ./data/characteristics-replication.csv
+    daily_returns_csv_path: ./data/daily-returns-replication.csv
+    risk_free_rate_csv_path: ./data/F-F_Research_Data_Factors_daily.CSV
+    monthly_data_filename: MonthlyData-repo-1963.npz
+    daily_returns_filename: DailyReturns-RFadjusted-repo-1963.npz
+    permnos_filename: permnos-repo-1963.npy
+    begin_year: 1963
+    end_year: 2016
+    preprocess_data: true
+
+  model:
+    family: ipca
+    backend: native
+    run_name: ipca_w120_k5
+    output_root: ./runs/stage1
+    num_factors: 5
+    cap_proportion: 0.07
+    initial_months: 444
+    size_window: 120
+    reestimation_freq: 12
+    num_characteristics: 46
+    monthly_data_returns_idx: 0
+    monthly_data_market_cap_idx: 19
+    debug: false
+    emit_comp_mtx: true
+    options:
+      max_iters: 1500
+      tol: 0.001
+      log_freq: 8
+    feature_analysis: {}
+    feature_subset: {}
+    chunking:
+      enabled: true
+      stride: 125
+      target_chunk_mb: 512
+      min_chunk_days: 5

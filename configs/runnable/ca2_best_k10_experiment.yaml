@@ -1,0 +1,7 @@
+kind: experiment
+
+experiment:
+  name: ca2_best_k10
+  auto_run_stage1: true
+  stage1_config: ./ca2_best_k10_stage1.yaml
+  stage2_config: ./ca2_best_k10_stage2.yaml

@@ -1,0 +1,60 @@
+inherits:
+  - ./stage1_data.yaml
+
+kind: stage1
+
+stage1:
+  dataset:
+    monthly_data_filename: MonthlyData-ca-paper-repo-1963.npz
+    characteristic_imputation: cross_sectional_median
+    characteristic_rank_transform: paper_minus_one_to_one
+
+  model:
+    family: ca
+    backend: native
+    run_name: ca_base
+    output_root: ./runs/stage1
+    num_factors: 10
+    cap_proportion: 0.07
+    initial_months: 444
+    size_window: 444
+    reestimation_freq: 12
+    num_characteristics: 46
+    monthly_data_returns_idx: 0
+    monthly_data_market_cap_idx: 19
+    debug: false
+    emit_comp_mtx: true
+    options:
+      preset: paper_ca2
+      ca_level: 2
+      artifact_tag: ca2
+      train_window_mode: expanding
+      artifact_window_label: expanding_val144
+      max_train_months:
+      factor_side_type: linear
+      use_constant_feature: true
+      use_market_managed_portfolio: true
+      beta_output_bias: false
+      factor_output_bias: false
+      use_batch_norm: true
+      l1_lambda: 0.00001
+      loss_aggregation: observation_weighted
+      use_non_nan_chars_filter: true
+      optimizer_name: Adam
+      learning_rate: 0.001
+      weight_decay: 0.0
+      batch_size_months: 12
+      shuffle_train_months: true
+      max_epochs: 500
+      early_stopping: true
+      early_stopping_patience: 20
+      validation_months: 144
+      seed: 0
+      device: auto
+    feature_analysis: {}
+    feature_subset: {}
+    chunking:
+      enabled: true
+      stride: 125
+      target_chunk_mb: 1024
+      min_chunk_days: 5
